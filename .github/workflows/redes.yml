@@ -1,0 +1,30 @@
+name: Publicar en redes
+# Cuando JAVI añade un enlace (panel, atajo del iPhone o Claude), lo publica en su canal de Telegram.
+# Los commits automáticos de ofertas.yml no disparan esto (GitHub no lanza workflows desde GITHUB_TOKEN).
+on:
+  push:
+    branches: [main]
+    paths: [productos.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: redes
+jobs:
+  telegram:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node .github/scripts/redes.mjs "${{ github.event.before }}"
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      - name: Guardar el canal detectado
+        run: |
+          git config user.name "pelotaofertas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/telegram-canal.txt 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Canal de Telegram detectado" && git pull --rebase -q && git push)
