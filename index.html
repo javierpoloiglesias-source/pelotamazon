@@ -242,7 +242,7 @@ function hero(){
 function render(){
   let list=allp();
   if(cat!=="Todas")list=list.filter(x=>x.p.c===cat);
-  if(query)list=list.filter(x=>(x.p.t+" "+x.p.c).toLowerCase().includes(query));
+  if(query)list=list.filter(x=>match(x.p.t+" "+x.p.c,query));
   const s={az:(a,b)=>a.p.t.localeCompare(b.p.t,"es"),cat:(a,b)=>a.p.c.localeCompare(b.p.c,"es")}[sortBy];
   if(s)list.sort(s);
   $("#title").textContent=cat==="Todas"?"Ofertas para ti":"Ofertas en "+cat;
@@ -268,6 +268,25 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-c]"); if(b){e.preventDefault();setCat(b.dataset.c)}
 });
 $("#dep").addEventListener("change",e=>setCat(e.target.value));
+
+/* Búsqueda inteligente: sin tildes, singular/plural y sinónimos (español/inglés) */
+const SIN=[["zapatilla","sneaker","sneak","trainer","entrenador","running","deportiva","slip-in","tenis","calzado","zapato","shoe"],
+["sudadera","hoodie","sweatshirt","sweat","capucha","chandal","jacket","chaqueta","forro polar","fleece"],
+["chaqueta","jacket","cazadora","abrigo","chaqueton","parka","plumifero","cortavientos"],
+["pantalon","pants","short","jogger","legging","malla","vaquero","bermuda"],
+["camiseta","t-shirt","tee","shirt","polo","top","camisa"],
+["bota","boot","botin","nieve"],["vestido","dress","falda"],
+["reloj","watch","smartwatch","correa"],["auricular","headphone","earbud","cascos","airpods","buds"],
+["movil","phone","smartphone","iphone","galaxy","pixel","xiaomi"],["funda","case","carcasa","cover","protector"],
+["mochila","backpack","bolsa","maleta","bolso","bag","equipaje"],["juguete","toy","lego","juego","muñeco","peluche","puzzle"],
+["videojuego","ps5","ps4","xbox","nintendo","switch","game","consola"],["perfume","colonia","fragrance","eau de"],
+["cafetera","cafe","coffee","nespresso","dolce gusto"],["ordenador","portatil","laptop","pc","ventilador","teclado","raton","monitor"],
+["tele","television","tv","smart tv"],["pelicula","blu-ray","dvd","4k"],["bebida","refresco","cola","pepsi","coca"],
+["desodorante","gel","champu","crema","higiene"]];
+const nrm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const raiz=w=>w.length>5&&/[^aeiou]es$/.test(w)?w.slice(0,-2):(w.length>3&&/s$/.test(w)?w.slice(0,-1):w);
+function match(texto,q){const t=nrm(texto);return nrm(q).split(/\s+/).filter(Boolean).every(w=>{const r=raiz(w);
+ if(t.includes(r))return true;return SIN.some(g=>g.some(x=>nrm(x).startsWith(r)||r.startsWith(nrm(x)))&&g.some(x=>t.includes(nrm(x))));});}
 $("#q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render()});
 $("#sort").addEventListener("change",e=>{sortBy=e.target.value;render()});
 
