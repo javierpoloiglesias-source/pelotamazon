@@ -222,13 +222,13 @@ function hero(){
   const best=c=>top.find(x=>x.p.c===c)||top[0];
   const short=t=>t.split(/ con |, /)[0];
   const t0=top[0], bel=best("Belleza"), hog=best("Hogar");
-  let h=`<div class="card or big"><small>Semana de Black Friday</small><h2>Los mejores chollos de Amazon.es, elegidos a mano</h2><div class="cd">Mira el precio de hoy en Amazon</div>
+  let h=`<div class="card or big"><small>Chollos del día</small><h2>Los mejores chollos de Amazon.es, elegidos a mano</h2><div class="cd">Mira el precio de hoy en Amazon</div>
     <div class="tiles t2">${top.slice(0,2).map(x=>tile(x,1)).join("")}</div>
     <div class="tiles t3">${top.slice(2,5).map(x=>tile(x,1)).join("")}</div></div>`;
-  h+=`<div class="card or row1"><small>Semana de Black Friday</small><h3>Destacado: ${esc(short(t0.p.t))}</h3>${lnk(t0,"circ",im(t0.p))}</div>`;
+  h+=`<div class="card or row1"><small>Chollos del día</small><h3>Destacado: ${esc(short(t0.p.t))}</h3>${lnk(t0,"circ",im(t0.p))}</div>`;
   h+=`<div class="card or row1"><h3>No te pierdas estas ofertas</h3><div class="tiles t2">${top.slice(1,5).map(x=>tile(x,0)).join("")}</div></div>`;
-  h+=`<a class="card gr row1" href="#ofertas" data-c="Belleza"><small>Semana de Black Friday</small><h3>Ofertas en cuidado personal</h3><div class="circ">${im(bel.p)}</div></a>`;
-  h+=`<a class="card or row1" href="#ofertas" data-c="Hogar"><h3>Grandes Ofertas Black Friday</h3><small>Compra ofertas en Hogar</small><div class="circ">${im(hog.p)}</div></a>`;
+  h+=`<a class="card gr row1" href="#ofertas" data-c="Belleza"><small>Chollos del día</small><h3>Ofertas en cuidado personal</h3><div class="circ">${im(bel.p)}</div></a>`;
+  h+=`<a class="card or row1" href="#ofertas" data-c="Hogar"><h3>Grandes ofertas en Hogar</h3><small>Compra ofertas en Hogar</small><div class="circ">${im(hog.p)}</div></a>`;
   const cats=Object.keys(ICONS); let s=`<a class="sc gr" href="#ofertas" data-c="Todas"><h4>Todas las ofertas</h4><div class="circ"><span style="font-size:64px">📦</span></div></a>`;
   cats.forEach((c,k)=>{
     const w=top[(k+5)%top.length], b=best(c);
@@ -259,7 +259,7 @@ function render(){
 
 function buildMenus(){
   const cats=Object.keys(ICONS);
-  $("#nav").innerHTML=`<button data-c="Todas">☰ Todo</button><button class="bf ${cat==="Todas"?"on":""}" data-c="Todas">Semana de Black Friday</button>`+cats.map(c=>`<button data-c="${c}" class="${c===cat?"on":""}">${c}</button>`).join("")+`<span class="promo">Las ofertas de Black Friday ya están aquí</span>`;
+  $("#nav").innerHTML=`<button data-c="Todas">☰ Todo</button><button class="bf ${cat==="Todas"?"on":""}" data-c="Todas">Ofertas del día</button>`+cats.map(c=>`<button data-c="${c}" class="${c===cat?"on":""}">${c}</button>`).join("")+`<span class="promo">Nuevas ofertas cada día</span>`;
   $("#dep").innerHTML=["Todas",...cats].map(c=>`<option value="${c}" ${c===cat?"selected":""}>${c==="Todas"?"Todos los departamentos":c}</option>`).join("");
 }
 function setCat(c){cat=c;buildMenus();render();document.getElementById("ofertas").scrollIntoView({behavior:"smooth"})}
