@@ -36,8 +36,10 @@ let items = JSON.parse(readFileSync("productos.json", "utf8"));
 for (const x of items.filter((x) => x.manual && x.titulo === "Oferta en Amazon")) {
   const asin = (x.enlace.match(/\/dp\/([A-Z0-9]{10})/) || [])[1];
   try {
-    const { html } = await abrir(`https://www.amazon.es/dp/${asin}`);
-    const t = decode((html.match(/id="productTitle"[^>]*>([\s\S]*?)</) || [])[1] || "");
+    // Widget oficial de Amazon Afiliados (devuelve el nombre del producto)
+    const w = await fetch(`https://ws-eu.amazon-adsystem.com/widgets/q?ServiceVersion=20070822&OneJS=1&Operation=GetAdHtml&MarketPlace=ES&source=ss&ref=as_ss_li_til&ad_type=product_link&tracking_id=${TAG}&language=es_ES&marketplace=amazon&region=ES&placement=${asin}&asins=${asin}&show_border=true&link_opens_in_new_window=true`, { headers: { "user-agent": UA } }).then((r) => r.text()).catch(() => "");
+    const html = w;
+    const t = decode((w.match(/id="title"[^>]*>[\s\S]*?<a[^>]*>([\s\S]*?)<\/a>/) || w.match(/class="[^"]*title[^"]*"[^>]*>([^<]{8,})</) || w.match(/alt="([^"]{8,})"/) || [])[1] || "");
     console.log("Título", asin, t ? t : "(no sale: " + html.slice(0, 120).replace(/\s+/g, " ") + ")");
     if (t) { x.titulo = (t.split(/\s*[|(]\s*|,\s+|\s+-\s+/)[0]).slice(0, 110); x.categoria = Object.keys(CATS).find((c) => CATS[c].test(x.titulo)) || "Hogar"; x.emoji = EMOJI[x.categoria]; }
   } catch (e) { console.log("Título falló", asin, e.message); }
