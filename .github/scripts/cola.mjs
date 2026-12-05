@@ -31,8 +31,19 @@ async function abrir(url) {
 }
 
 const lineas = readFileSync(".github/cola.txt", "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
-if (!lineas.length) { console.log("Cola vacía."); process.exit(0); }
 let items = JSON.parse(readFileSync("productos.json", "utf8"));
+// Reparar títulos que quedaron genéricos
+for (const x of items.filter((x) => x.manual && x.titulo === "Oferta en Amazon")) {
+  const asin = (x.enlace.match(/\/dp\/([A-Z0-9]{10})/) || [])[1];
+  try {
+    const { html } = await abrir(`https://www.amazon.es/dp/${asin}`);
+    const t = decode((html.match(/id="productTitle"[^>]*>([\s\S]*?)</) || [])[1] || "");
+    console.log("Título", asin, t ? t : "(no sale: " + html.slice(0, 120).replace(/\s+/g, " ") + ")");
+    if (t) { x.titulo = (t.split(/\s*[|(]\s*|,\s+|\s+-\s+/)[0]).slice(0, 110); x.categoria = Object.keys(CATS).find((c) => CATS[c].test(x.titulo)) || "Hogar"; x.emoji = EMOJI[x.categoria]; }
+  } catch (e) { console.log("Título falló", asin, e.message); }
+  await new Promise((r) => setTimeout(r, 1500));
+}
+if (!lineas.length) { writeFileSync("productos.json", JSON.stringify(items, null, 1) + "\n"); console.log("Cola vacía."); process.exit(0); }
 const pendientes = [];
 for (const linea of lineas) {
   const [enlace0, tit0 = ""] = linea.split("|").map((s) => s.trim());
