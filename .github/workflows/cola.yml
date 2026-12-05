@@ -1,0 +1,37 @@
+name: Añadir enlaces de JAVI
+# Claude apunta en .github/cola.txt los enlaces que pega JAVI (una línea cada uno).
+# Aquí se abren desde GitHub (sin depender de su ordenador), se añaden a la web y se publican en Telegram.
+on:
+  push:
+    branches: [main]
+    paths: [.github/cola.txt]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: ofertas
+jobs:
+  anadir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: echo "ANTES=$(git rev-parse HEAD)" >> $GITHUB_ENV
+      - run: node .github/scripts/cola.mjs
+      - name: Guardar
+        run: |
+          git config user.name "pelotaofertas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add productos.json .github/cola.txt .github/cola-hecho.txt
+          git diff --cached --quiet || (git commit -m "Añadidos enlaces de JAVI" && git pull --rebase -q && git push)
+      - name: Publicar en Telegram
+        run: node .github/scripts/redes.mjs "$ANTES"
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      - name: Guardar el canal detectado
+        run: |
+          git add .github/telegram-canal.txt 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Canal de Telegram detectado" && git pull --rebase -q && git push)
