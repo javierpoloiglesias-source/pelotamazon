@@ -20,7 +20,12 @@ async function abrir(url) {
     const r = await fetch(u, { redirect: "manual", headers: { "user-agent": UA, "accept-language": "es-ES" } });
     const loc = r.headers.get("location");
     if (r.status >= 300 && r.status < 400 && loc) { u = new URL(loc, u).toString(); continue; }
-    return { url: u, html: r.ok ? await r.text() : "" };
+    const html = await r.text().catch(() => "");
+    // Algunas webs intermedias redirigen con JavaScript o meta refresh
+    const sig = (html.match(/(?:location(?:\.href)?\s*=\s*|url=|href=)["']?(https?:\/\/[^"'\s>]*amazon\.[a-z.]+\/[^"'\s>]*)/i) || [])[1];
+    if (sig && i < 7) { u = sig.replace(/&amp;/g, "&"); continue; }
+    if (!/amazon\./.test(new URL(u).hostname)) console.log("Página", r.status, u, html.slice(0, 600).replace(/\s+/g, " "));
+    return { url: u, html: r.ok ? html : "" };
   }
   return { url: u, html: "" };
 }
@@ -33,7 +38,7 @@ for (const linea of lineas) {
   const [enlace0, tit0 = ""] = linea.split("|").map((s) => s.trim());
   let final = enlace0, html = "";
   try { ({ url: final, html } = await abrir(enlace0)); } catch (e) { console.log("No abre", enlace0, e.message); }
-  const asin = ((final.match(/\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})/i) || [])[1] || "").toUpperCase();
+  const asin = ((final.match(/\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})/i) || html.match(/\/(?:dp|gp\/product)\/(B0[A-Z0-9]{8})/) || [])[1] || "").toUpperCase();
   if (!asin) { console.log("Sin ASIN, lo dejo en cola:", enlace0, "→", final); pendientes.push(linea); continue; }
   const enlace = `https://www.amazon.es/dp/${asin}?tag=${TAG}`;
   if (items.some((x) => (x.enlace || "").includes(asin))) { console.log("Ya estaba:", asin); appendFileSync(".github/cola-hecho.txt", `${enlace0} → ${asin} (ya estaba)\n`); continue; }
