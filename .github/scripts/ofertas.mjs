@@ -4,7 +4,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const TAG = "pelotaofertas-21", MIN_DTO = 50, DIAS = 3, MAX = 60;
-const FEEDS = ["https://www.chollometro.com/rss/hot", "https://www.chollometro.com/rss/nuevos"];
+const FEEDS = ["https://www.chollometro.com/rss/hot", "https://www.chollometro.com/rss/nuevos",
+  "https://www.chollometro.com/rss/comercios/amazon-es", "https://www.chollometro.com/rss/grupos/amazon",
+  "https://www.chollometro.com/rss/grupos/errores-de-precio", "https://www.chollometro.com/rss/destacados"];
 const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 const ERROR = /error de precio|errores de precio|bug de precio|precio err[oó]neo|\bmistake\b/i;
 const CATS = {
@@ -20,6 +22,11 @@ const get = async (u) => { const r = await fetch(u, { headers: { "user-agent": U
 const last = (s, re) => { let m, v = null; const r = new RegExp(re, "g"); while ((m = r.exec(s))) v = m[1]; return v; };
 const isAmazon = (h) => /(^|\.)amazon\.es$/i.test(h);
 const cleanTitle = (t) => t.replace(/^\s*-?\d+°\s*-\s*/, "").split(/\s*(\|\||\|)\s*/)[0].replace(/\(?\s*\d+(?:[.,]\d+)?\s*€\)?/g, "").replace(/\s+/g, " ").trim().slice(0, 110);
+
+// Foto de Amazon enlazada (no copiada). Si Amazon da un 1x1 o falla, la oferta se descarta (sin el widget de anuncios: pondría cookies).
+const IMG_P = (a) => `https://images-na.ssl-images-amazon.com/images/P/${a}.01._SCLZZZZZZZ_SX500_.jpg`;
+async function imgOK(u) { try { const r = await fetch(u, { headers: { "user-agent": UA } }); return r.ok && (await r.arrayBuffer()).byteLength > 1500; } catch { return false; } }
+async function fotoDe(a) { for (const u of [IMG_P(a), IMG_P(a).replace("images-na.ssl-images-amazon.com", "images-eu.ssl-images-amazon.com")]) if (await imgOK(u)) return u; return null; }
 
 async function asinDe(id) {
   let u = `https://www.chollometro.com/visit/threadmain/${id}`;
@@ -51,13 +58,25 @@ const ahora = Date.now(), limite = ahora - DIAS * 864e5;
 let items = JSON.parse(readFileSync("productos.json", "utf8"));
 items = items.map((x) => (x.fecha ? x : { ...x, fecha: new Date(ahora).toISOString() }));
 
-// Quitar las que han caducado o son antiguas
-const vivos = [];
+// Quitar las que han caducado, son antiguas o no tienen foto
+const vivos = [], sinFoto = [];
+let revisadasFoto = 0;
 for (const x of items) {
   if (Date.parse(x.fecha) < limite) continue;
   if (x.auto) { try { const d = await datosOferta(x.fuente, x.auto); if (d && d.expirada) continue; } catch {} }
+  if (x.imagen && !/m\.media-amazon\.com/.test(x.imagen)) {
+    revisadasFoto++;
+    if (!(await imgOK(x.imagen))) {
+      const a = (x.enlace.match(/[A-Z0-9]{10}/) || [])[0], f = a && (await fotoDe(a));
+      if (f) x.imagen = f; else if (x.auto) sinFoto.push(x);
+    }
+  }
   vivos.push(x);
 }
+// Si fallan casi todas, Amazon está bloqueando al robot: no se quita nada ni se comprueban fotos esta vez.
+const bloqueado = revisadasFoto >= 5 && sinFoto.length > revisadasFoto * 0.7;
+if (bloqueado) console.log("Las fotos no responden desde GitHub: no quito ninguna esta vez.");
+else for (const x of sinFoto) { console.log("Sin foto, quitada:", x.titulo); vivos.splice(vivos.indexOf(x), 1); }
 items = vivos;
 
 const vistos = new Set(items.map((x) => (x.enlace.match(/[A-Z0-9]{10}/) || [])[0]).filter(Boolean));
@@ -79,10 +98,12 @@ for (const feed of FEEDS) {
       const asin = await asinDe(id);
       if (!asin || vistos.has(asin)) continue;
       vistos.add(asin);
+      const foto = bloqueado ? IMG_P(asin) : await fotoDe(asin);
+      if (!foto) { console.log("Sin foto, no la añado:", asin); continue; }
       const titulo = cleanTitle(titulo0) || "Oferta en Amazon";
       const categoria = Object.keys(CATS).find((c) => CATS[c].test(cat0 + " " + titulo)) || "Hogar";
       items.unshift({ titulo, categoria, enlace: `https://www.amazon.es/dp/${asin}?tag=${TAG}`,
-        imagen: `https://images-na.ssl-images-amazon.com/images/P/${asin}.01._SCLZZZZZZZ_SX500_.jpg`, // enlazada, no copiada (opción A de JAVI)
+        imagen: foto, // enlazada, no copiada (opción A de JAVI)
         emoji: EMOJI[categoria], fecha: new Date(ahora).toISOString(), auto: id, fuente: link, ...(esError ? { error: true } : {}) });
       nuevos++;
       console.log(`+ ${d.dto}%${esError ? " (error de precio)" : ""} ${asin} ${titulo}`);
