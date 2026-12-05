@@ -63,7 +63,7 @@ const vivos = [], sinFoto = [];
 let revisadasFoto = 0;
 for (const x of items) {
   if (Date.parse(x.fecha) < limite) continue;
-  if (x.auto) { try { const d = await datosOferta(x.fuente, x.auto); if (d && d.expirada) continue; } catch {} }
+  if (x.auto) { try { const d = await datosOferta(x.fuente, x.auto); if (d && (d.expirada || (d.dto && d.dto < MIN_DTO && !x.error))) { console.log("Terminada, quitada:", x.titulo); continue; } } catch {} }
   if (x.imagen && !/m\.media-amazon\.com/.test(x.imagen)) {
     revisadasFoto++;
     if (!(await imgOK(x.imagen))) {
