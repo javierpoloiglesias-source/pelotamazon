@@ -1,3 +1,4 @@
+// Cada hora: añade a productos.json ofertas nuevas y borra las caducadas.
 // Renueva productos.json con ofertas de Amazon.es del 50 % o más (o posibles errores de precio).
 // Fuente: RSS públicos de Chollometro. No se accede a Amazon: solo se lee el ASIN del enlace de la oferta.
 import { readFileSync, writeFileSync } from "node:fs";
