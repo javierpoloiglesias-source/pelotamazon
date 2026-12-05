@@ -1,50 +1,5 @@
 [
  {
-  "titulo": "Oferta en Amazon",
-  "categoria": "Hogar",
-  "enlace": "https://www.amazon.es/dp/B0HQRVX81P?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0HQRVX81P.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "🏠",
-  "fecha": "2026-12-05T21:26:19.133Z",
-  "manual": true
- },
- {
-  "titulo": "Oferta en Amazon",
-  "categoria": "Hogar",
-  "enlace": "https://www.amazon.es/dp/B0HQCMH5LN?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0HQCMH5LN.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "🏠",
-  "fecha": "2026-12-05T21:26:19.065Z",
-  "manual": true
- },
- {
-  "titulo": "Oferta en Amazon",
-  "categoria": "Hogar",
-  "enlace": "https://www.amazon.es/dp/B0HKS4YFLK?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0HKS4YFLK.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "🏠",
-  "fecha": "2026-12-05T21:26:19.001Z",
-  "manual": true
- },
- {
-  "titulo": "Oferta en Amazon",
-  "categoria": "Hogar",
-  "enlace": "https://www.amazon.es/dp/B0G27GGGM8?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0G27GGGM8.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "🏠",
-  "fecha": "2026-12-05T21:26:18.945Z",
-  "manual": true
- },
- {
-  "titulo": "Oferta en Amazon",
-  "categoria": "Hogar",
-  "enlace": "https://www.amazon.es/dp/B0CNSB81V6?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0CNSB81V6.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "🏠",
-  "fecha": "2026-12-05T21:26:18.891Z",
-  "manual": true
- },
- {
   "titulo": "Ravensburger - Puzzle 1000 Piezas Naruto vs Sasuke",
   "categoria": "Juguetes",
   "enlace": "https://www.amazon.es/dp/B0CQ84HDWJ?tag=pelotaofertas-21",

@@ -57,7 +57,8 @@ for (const linea of lineas) {
   if (items.some((x) => (x.enlace || "").includes(asin))) { console.log("Ya estaba:", asin); appendFileSync(".github/cola-hecho.txt", `${enlace0} → ${asin} (ya estaba)\n`); continue; }
   let titulo = tit0 || decode((html.match(/id="productTitle"[^>]*>([\s\S]*?)</) || [])[1] || "") || decode((html.match(/<title>([^<]*)/) || [])[1] || "").replace(/^Amazon\.es\s*:\s*/i, "");
   if (!titulo || /robot|captcha|^amazon\.es$/i.test(titulo)) { const p = new URL(final).pathname.split("/").filter(Boolean), i = p.indexOf("dp"); titulo = i > 0 ? decodeURIComponent(p[i - 1]).replace(/-/g, " ") : ""; }
-  titulo = (titulo.split(/\s*[|(]\s*|,\s+|\s+-\s+/)[0] || "Oferta en Amazon").slice(0, 110);
+  titulo = (titulo.split(/\s*[|(]\s*|,\s+|\s+-\s+/)[0] || "").slice(0, 110);
+  if (!titulo) { console.log("Sin nombre, no lo añado:", enlace0, asin); appendFileSync(".github/cola-hecho.txt", `${enlace0} → ${asin} · SIN NOMBRE (no añadido)\n`); continue; }
   const categoria = Object.keys(CATS).find((c) => CATS[c].test(titulo)) || "Hogar";
   items.unshift({ titulo, categoria, enlace, imagen: `https://images-na.ssl-images-amazon.com/images/P/${asin}.01._SCLZZZZZZZ_SX500_.jpg`,
     emoji: EMOJI[categoria], fecha: new Date().toISOString(), manual: true });
