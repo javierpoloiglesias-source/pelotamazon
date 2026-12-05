@@ -30,8 +30,10 @@ if (before && !/^0+$/.test(before)) {
   try { antes = JSON.parse(execSync(`git show ${before}:productos.json`, { encoding: "utf8" })); } catch {}
 }
 const vistos = new Set(antes.map(p => p.enlace));
-const nuevos = ahora.filter(p => p.enlace && !vistos.has(p.enlace) && !p.ejemplo);
-if (nuevos.length > 5) { console.log(`${nuevos.length} nuevos: demasiados de golpe, no publico (evito spam).`); process.exit(0); }
+const asin = (u) => (u.match(/[A-Z0-9]{10}/) || [u])[0];
+const vistosAsin = new Set(antes.map(p => asin(p.enlace || "")));
+let nuevos = ahora.filter(p => p.enlace && !vistos.has(p.enlace) && !vistosAsin.has(asin(p.enlace)) && !p.ejemplo);
+if (nuevos.length > 5) { console.log(`${nuevos.length} nuevos: publico solo los 5 más recientes (evito spam).`); nuevos = nuevos.slice(0, 5); }
 
 // 3) Publicar (sin fotos propias de Amazon: Telegram muestra la vista previa del enlace).
 for (const p of nuevos) {
