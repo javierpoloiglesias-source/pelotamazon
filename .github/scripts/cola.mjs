@@ -53,7 +53,7 @@ for (const linea of lineas) {
   try { ({ url: final, html } = await abrir(enlace0)); } catch (e) { console.log("No abre", enlace0, e.message); }
   const asin = ((final.match(/\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})/i) || html.match(/\/(?:dp|gp\/product)\/(B0[A-Z0-9]{8})/) || [])[1] || "").toUpperCase();
   if (!asin) { console.log("Sin ASIN, lo dejo en cola:", enlace0, "→", final); pendientes.push(linea); continue; }
-  const enlace = `https://www.amazon.es/dp/${asin}?tag=${TAG}`;
+  const enlace = /^https:\/\/link\.amazon\//.test(enlace0) ? enlace0 : `https://www.amazon.es/dp/${asin}?tag=${TAG}`; // JAVI prefiere su enlace link.amazon
   if (items.some((x) => (x.enlace || "").includes(asin))) { console.log("Ya estaba:", asin); appendFileSync(".github/cola-hecho.txt", `${enlace0} → ${asin} (ya estaba)\n`); continue; }
   let titulo = tit0 || decode((html.match(/id="productTitle"[^>]*>([\s\S]*?)</) || [])[1] || "") || decode((html.match(/<title>([^<]*)/) || [])[1] || "").replace(/^Amazon\.es\s*:\s*/i, "");
   if (!titulo || /robot|captcha|^amazon\.es$/i.test(titulo)) { const p = new URL(final).pathname.split("/").filter(Boolean), i = p.indexOf("dp"); titulo = i > 0 ? decodeURIComponent(p[i - 1]).replace(/-/g, " ") : ""; }
