@@ -79,7 +79,10 @@ if (bloqueado) console.log("Las fotos no responden desde GitHub: no quito ningun
 else for (const x of sinFoto) { console.log("Sin foto, quitada:", x.titulo); vivos.splice(vivos.indexOf(x), 1); }
 items = vivos;
 
-const vistos = new Set(items.map((x) => (x.enlace.match(/[A-Z0-9]{10}/) || [])[0]).filter(Boolean));
+// Productos que JAVI ha pedido quitar: no vuelven a entrar
+let bloqueados = []; try { bloqueados = readFileSync(".github/bloqueados.txt", "utf8").match(/[A-Z0-9]{10}/g) || []; } catch {}
+items = items.filter((x) => !bloqueados.some((a) => x.enlace.includes(a)));
+const vistos = new Set([...bloqueados, ...items.map((x) => (x.enlace.match(/[A-Z0-9]{10}/) || [])[0]).filter(Boolean)]);
 let nuevos = 0, revisadas = 0;
 for (const feed of FEEDS) {
   let xml; try { xml = await get(feed); } catch (e) { console.log("Feed falló:", e.message); continue; }
