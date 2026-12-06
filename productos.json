@@ -1,5 +1,45 @@
 [
  {
+  "titulo": "Invicta Moab - Mochila escolar con correas de compresión y compartimento para portátil",
+  "categoria": "Tecnología",
+  "enlace": "https://www.amazon.es/dp/B0DZHKQRPT?tag=pelotaofertas-21",
+  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0DZHKQRPT.01._SCLZZZZZZZ_SX500_.jpg",
+  "emoji": "💻",
+  "fecha": "2026-12-06T20:17:51.169Z",
+  "auto": "2105586",
+  "fuente": "https://www.chollometro.com/ofertas/invicta-moab-mochila-escolar-con-correas-de-compresion-y-compartimento-para-portatil-2105586"
+ },
+ {
+  "titulo": "Mochila FJALLRAVEN Abisko Hike Lite 20",
+  "categoria": "Deporte",
+  "enlace": "https://www.amazon.es/dp/B0F711FW5T?tag=pelotaofertas-21",
+  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0F711FW5T.01._SCLZZZZZZZ_SX500_.jpg",
+  "emoji": "🏃",
+  "fecha": "2026-12-06T20:17:51.169Z",
+  "auto": "2105610",
+  "fuente": "https://www.chollometro.com/ofertas/mochila-fjallraven-abisko-hike-lite-20-2105610"
+ },
+ {
+  "titulo": "Bolso Bandolera Calvin Klein",
+  "categoria": "Deporte",
+  "enlace": "https://www.amazon.es/dp/B0GGB9LMKF?tag=pelotaofertas-21",
+  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0GGB9LMKF.01._SCLZZZZZZZ_SX500_.jpg",
+  "emoji": "🏃",
+  "fecha": "2026-12-06T20:17:51.169Z",
+  "auto": "2105616",
+  "fuente": "https://www.chollometro.com/ofertas/bolso-bandolera-calvin-klein-2105616"
+ },
+ {
+  "titulo": "El Rey León Maleta de Cabina 4 Ruedas, Amarillo, 20x40x55cm",
+  "categoria": "Hogar",
+  "enlace": "https://www.amazon.es/dp/B0C4PFQRGN?tag=pelotaofertas-21",
+  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0C4PFQRGN.01._SCLZZZZZZZ_SX500_.jpg",
+  "emoji": "🏠",
+  "fecha": "2026-12-06T20:17:51.169Z",
+  "auto": "2105619",
+  "fuente": "https://www.chollometro.com/ofertas/el-rey-leon-maleta-de-cabina-4-ruedas-amarillo-20x40x55cm-2105619"
+ },
+ {
   "titulo": "GraviTrax Junior Ocean",
   "categoria": "Juguetes",
   "enlace": "https://www.amazon.es/dp/B0DDL8QCYL?tag=pelotaofertas-21",
@@ -40,36 +80,6 @@
   "fuente": "https://www.chollometro.com/ofertas/catherine-lansfield-cosy-diamond-manta-137-x-170-cm-color-gris-plateado-2105537"
  },
  {
-  "titulo": "Adaptador CarPlay Inalámbrico para Coche, Convertidor 2 en 1 de CarPlay y Android Auto con Cable a Inalámbrico",
-  "categoria": "Hogar",
-  "enlace": "https://www.amazon.es/dp/B0HQMP3ZX8?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0HQMP3ZX8.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "🏠",
-  "fecha": "2026-12-06T19:16:12.470Z",
-  "auto": "2105552",
-  "fuente": "https://www.chollometro.com/ofertas/adaptador-carplay-inalambrico-para-coche-convertidor-2-en-1-de-carplay-y-android-auto-con-cable-a-inalambrico-mini-usb-ausb-c-2105552"
- },
- {
-  "titulo": "Erborian - CC Crème con Centella Asiática - Crema Facial Iluminadora de Alta Definición y Maquillaje - SPF 30 ",
-  "categoria": "Belleza",
-  "enlace": "https://www.amazon.es/dp/B0GZHPK6ML?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0GZHPK6ML.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "💄",
-  "fecha": "2026-12-06T19:16:12.470Z",
-  "auto": "2105556",
-  "fuente": "https://www.chollometro.com/ofertas/erborian-cc-creme-con-centella-asiatica-crema-facial-iluminadora-de-alta-definicion-y-maquillaje-spf-30-cosmetica-coreana-2105556"
- },
- {
-  "titulo": "Charms Personaje de Película 3 en 1 Clip 2 en 1 Pendant Para Pulseras Collares Plata de ley 925. Varios colore",
-  "categoria": "Cocina",
-  "enlace": "https://www.amazon.es/dp/B0D62LD651?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0D62LD651.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "🍳",
-  "fecha": "2026-12-06T19:16:12.470Z",
-  "auto": "2105561",
-  "fuente": "https://www.chollometro.com/ofertas/charms-personaje-de-pelicula-3-en-1-clip-2-en-1-pendant-para-pulseras-collares-plata-de-ley-925-varios-colores-2105561"
- },
- {
   "titulo": "Grupo Erik - Estuche Escolar Zootropolis: Nick",
   "categoria": "Juguetes",
   "enlace": "https://www.amazon.es/dp/B0FXH662C8?tag=pelotaofertas-21",
@@ -78,16 +88,6 @@
   "fecha": "2026-12-06T19:16:12.470Z",
   "auto": "2105459",
   "fuente": "https://www.chollometro.com/ofertas/grupo-erik-estuche-escolar-zootropolis-nick-2105459"
- },
- {
-  "titulo": "Plancha de Pelo Remington My Stylist S1A100 (Cerámica, Placas 110 mm, 200°C, 30s)",
-  "categoria": "Belleza",
-  "enlace": "https://www.amazon.es/dp/B0798NZYGP?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0798NZYGP.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "💄",
-  "fecha": "2026-12-06T19:16:12.470Z",
-  "auto": "2105466",
-  "fuente": "https://www.chollometro.com/ofertas/plancha-de-pelo-remington-my-stylist-s1a100-ceramica-placas-110-mm-200c-30s-envio-y-devolucion-gratis-con-amazon-prime-2105466"
  },
  {
   "titulo": "Adidas Mujer BREAKNET Sleek Zapatillas",
@@ -110,16 +110,6 @@
   "fuente": "https://www.chollometro.com/ofertas/insecticida-para-entorno-de-perros-750-ml-aroma-citrico-no-mancha-envio-y-devolucion-gratis-con-amazon-prime-2105434"
  },
  {
-  "titulo": "mag Forge M120R Airflow - Mini Tower PC Case",
-  "categoria": "Tecnología",
-  "enlace": "https://www.amazon.es/dp/B0G6ZJHHSS?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0G6ZJHHSS.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "💻",
-  "fecha": "2026-12-06T19:16:12.470Z",
-  "auto": "2105534",
-  "fuente": "https://www.chollometro.com/ofertas/mag-forge-m120r-airflow-mini-tower-pc-case-2105534"
- },
- {
   "titulo": "ERA 1430-37-1 - Cilindro para puertas (tamaño: 40mm)",
   "categoria": "Hogar",
   "enlace": "https://www.amazon.es/dp/B0074JFQ40?tag=pelotaofertas-21",
@@ -140,16 +130,6 @@
   "fuente": "https://www.chollometro.com/ofertas/super-mario-rally-tennis-juego-de-accion-y-deporte-2105527"
  },
  {
-  "titulo": "J&D Cable Ethernet Cat 7. 30 metros. Cable Diseño Plano Trenzado de Nylon de Alta Velocidad, Cable de Red 10Gb",
-  "categoria": "Tecnología",
-  "enlace": "https://www.amazon.es/dp/B0DJQWNHKW?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0DJQWNHKW.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "💻",
-  "fecha": "2026-12-06T19:16:12.470Z",
-  "auto": "2105024",
-  "fuente": "https://www.chollometro.com/ofertas/jd-cable-ethernet-cat-7-cable-diseno-plano-trenzado-de-nylon-de-alta-velocidad-cable-de-red-10gbps-600mhz-30m-2105024"
- },
- {
   "titulo": "Taza Lilo y Stitch Disney con Funda de Peluche - 325 ml",
   "categoria": "Juguetes",
   "enlace": "https://www.amazon.es/dp/B0F4R3FCCD?tag=pelotaofertas-21",
@@ -160,16 +140,6 @@
   "fuente": "https://www.chollometro.com/ofertas/taza-lilo-y-stitch-disney-con-funda-de-peluche-325-ml-2105042"
  },
  {
-  "titulo": "BANDAI, Minix Collectible Figurines, Juego de fútbol Real Madrid, Juego con 5 Jugadores, Recrea los Mejores Mo",
-  "categoria": "Juguetes",
-  "enlace": "https://www.amazon.es/dp/B0DL9C1SJ8?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0DL9C1SJ8.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "🧸",
-  "fecha": "2026-12-06T10:20:10.830Z",
-  "auto": "2105043",
-  "fuente": "https://www.chollometro.com/ofertas/bandai-minix-collectible-figurines-juego-de-futbol-real-madrid-juego-con-5-jugadores-recrea-los-mejores-momentos-del-futbol-2105043"
- },
- {
   "titulo": "Aquafresh Pasta de dientes Multiaction - Paquete de 12 x 75 ml",
   "categoria": "Belleza",
   "enlace": "https://www.amazon.es/dp/B072HFQKRT?tag=pelotaofertas-21",
@@ -178,16 +148,6 @@
   "fecha": "2026-12-06T10:20:10.830Z",
   "auto": "2104978",
   "fuente": "https://www.chollometro.com/ofertas/aquafresh-pasta-de-dientes-multiaction-paquete-de-12-x-75-ml-2104978"
- },
- {
-  "titulo": "Silla Gaming Premium con Reposapies Soporte Lumbar Riftracer (Reaco Como Nuevo)",
-  "categoria": "Tecnología",
-  "enlace": "https://www.amazon.es/dp/B0FDBQ2HKC?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0FDBQ2HKC.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "💻",
-  "fecha": "2026-12-06T10:20:10.830Z",
-  "auto": "2104997",
-  "fuente": "https://www.chollometro.com/ofertas/silla-gaming-premium-con-reposapies-soporte-lumbar-riftracer-reaco-como-nuevo-2104997"
  },
  {
   "titulo": "Huida explosiva en vagoneta con Steve de 10 cm y accesorios de minería, figura de colección inspirada en la pe",
@@ -250,16 +210,6 @@
   "fuente": "https://www.chollometro.com/ofertas/funko-bitty-pop-disney-casa-de-lilo-lilo-con-scrump-y-stitch-superheroe-2104716"
  },
  {
-  "titulo": "Orejeras, Auriculares con cancelación de ruido para niños y niñas, Protectores auditivos infantiles para dormi",
-  "categoria": "Tecnología",
-  "enlace": "https://www.amazon.es/dp/B0FG7Q7L4N?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0FG7Q7L4N.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "💻",
-  "fecha": "2026-12-05T22:09:50.057Z",
-  "auto": "2104245",
-  "fuente": "https://www.chollometro.com/ofertas/orejeras-auriculares-con-cancelacion-de-ruido-para-ninos-y-ninas-protectores-auditivos-infantiles-para-dormir-y-viajar-2104245"
- },
- {
   "titulo": "Speed Racer (4K UHD + BD) [Blu-ray]",
   "categoria": "Hogar",
   "enlace": "https://www.amazon.es/dp/B0H34P1ZPL?tag=pelotaofertas-21",
@@ -268,16 +218,6 @@
   "fecha": "2026-12-05T22:09:50.057Z",
   "auto": "2104626",
   "fuente": "https://www.chollometro.com/ofertas/speed-racer-4k-uhd-bd-blu-ray-2104626"
- },
- {
-  "titulo": "Juego de protectores de rodilla para niños, con coderas, muñequeras, protección de cadera y mochila",
-  "categoria": "Deporte",
-  "enlace": "https://www.amazon.es/dp/B0GXDNPY5G?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0GXDNPY5G.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "🏃",
-  "fecha": "2026-12-05T22:09:50.057Z",
-  "auto": "2104380",
-  "fuente": "https://www.chollometro.com/ofertas/juego-de-protectores-de-rodilla-para-ninos-con-coderas-munequeras-proteccion-de-cadera-y-mochila-2104380"
  },
  {
   "titulo": "Sulion CRATO: ventilador de techo con luz LED",
@@ -377,16 +317,6 @@
   "fecha": "2026-12-05T15:08:52.688Z"
  },
  {
-  "titulo": "Gorra de Béisbol Trucker Oblack Classic",
-  "categoria": "Deporte",
-  "enlace": "https://www.amazon.es/dp/B0CKLRYL33?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0CKLRYL33.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "🏃",
-  "fecha": "2026-12-04T20:15:53.891Z",
-  "auto": "2103579",
-  "fuente": "https://www.chollometro.com/ofertas/gorra-de-beisbol-trucker-oblack-classic-2103579"
- },
- {
   "titulo": "PUMA Camiseta individualLIGA Hombre , tallas S,M,L negra",
   "categoria": "Deporte",
   "enlace": "https://www.amazon.es/dp/B0F6YHR274?tag=pelotaofertas-21",
@@ -405,16 +335,6 @@
   "fecha": "2026-12-04T20:15:53.891Z",
   "auto": "2103589",
   "fuente": "https://www.chollometro.com/ofertas/tommy-jeans-archive-vulc-y2k-canvas-mix-em0em01760-parte-superior-bajahombre-tallas-40-41-42-43-2103589"
- },
- {
-  "titulo": "Luces Árbol Navidad con Mando a Distancia, 2 Metros, 400LED , Blanco Cálido",
-  "categoria": "Tecnología",
-  "enlace": "https://www.amazon.es/dp/B0H6XRJYGQ?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0H6XRJYGQ.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "💻",
-  "fecha": "2026-12-04T20:15:53.891Z",
-  "auto": "2103593",
-  "fuente": "https://www.chollometro.com/ofertas/luces-arbol-navidad-con-mando-a-distancia-2-metros-400led-blanco-calido-2103593"
  },
  {
   "titulo": "Funko POP! Movies: Clerks 3 - Elias Grover",
@@ -511,16 +431,6 @@
   "fecha": "2026-12-04T07:29:38.695Z",
   "auto": "2102791",
   "fuente": "https://www.chollometro.com/ofertas/otterbox-eclipse-para-apple-watch-series-987-45mm-2102791"
- },
- {
-  "titulo": "Mochila Viaje Cabina Avion 40x30x20 para Ryanair 24L con Bolsillo Antirrobo",
-  "categoria": "Deporte",
-  "enlace": "https://www.amazon.es/dp/B0H21HFF42?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0H21HFF42.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "🏃",
-  "fecha": "2026-12-04T07:29:38.695Z",
-  "auto": "2102793",
-  "fuente": "https://www.chollometro.com/ofertas/mochila-viaje-cabina-avion-40x30x20-para-ryanair-24l-con-bolsillo-antirrobo-2102793"
  },
  {
   "titulo": "Correa de Reloj OtterBox Symmetry Cactus Leather para Apple Watch, Correa de Tacto Suave y Resistente al Desga",
