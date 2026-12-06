@@ -7,7 +7,7 @@ const UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/6
 const CATS = {
   "Tecnología": /auricular|m[oó]vil|smartphone|tablet|port[aá]til|ordenador|monitor|teclado|rat[oó]n|c[aá]mara|gafas|reloj|smartwatch|altavoz|\btv\b|televis|cargador|usb|ssd|router|consola|echo|alexa|kindle|arrancador|bater[ií]a|power ?bank/i,
   "Cocina": /cocina|freidora|sart[eé]n|olla|cafetera|batidora|horno|microondas|tostador|cuchill|vaso|nevera|termo/i,
-  "Belleza": /belleza|crema|perfume|maquillaje|champ[uú]|secador|plancha de pelo|afeitad|depilad|cepillo|tensi[oó]metro|salud|masaje/i,
+  "Belleza": /belleza|m[aá]scara|pesta[ñn]|labial|rimmel|maybelline|crema|perfume|maquillaje|champ[uú]|secador|plancha de pelo|afeitad|depilad|cepillo|tensi[oó]metro|salud|masaje/i,
   "Deporte": /deporte|deportiv|fitness|yoga|pesas|mancuerna|bicicleta|running|zapatilla|bota|camiseta|pantal[oó]n|sudadera|chaqueta|gimnasio|bal[oó]n/i,
   "Juguetes": /juguete|lego|mu[ñn]ec|puzzle|juego de mesa|peluche|ni[ñn]o|ni[ñn]a|infantil|beb[eé]/i,
 };
