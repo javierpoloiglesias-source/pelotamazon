@@ -1,5 +1,14 @@
 [
  {
+  "titulo": "adidas: camiseta",
+  "categoria": "Deporte",
+  "enlace": "https://link.amazon/B09t2l9iN",
+  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0CZP1YB96.01._SCLZZZZZZZ_SX500_.jpg",
+  "emoji": "🏃",
+  "fecha": "2026-12-06T20:23:18.454025Z",
+  "manual": true
+ },
+ {
   "titulo": "Invicta Moab - Mochila escolar con correas de compresión y compartimento para portátil",
   "categoria": "Tecnología",
   "enlace": "https://www.amazon.es/dp/B0DZHKQRPT?tag=pelotaofertas-21",
