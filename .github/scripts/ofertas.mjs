@@ -3,7 +3,7 @@
 // Fuente: RSS públicos de Chollometro. No se accede a Amazon: solo se lee el ASIN del enlace de la oferta.
 import { readFileSync, writeFileSync } from "node:fs";
 
-const TAG = "pelotaofertas-21", MIN_DTO = 50, DIAS = 3, MAX = 60;
+const TAG = "pelotaofertas-21", MIN_DTO = 50, DIAS = 1, MAX = 60;
 const FEEDS = ["https://www.chollometro.com/rss/hot", "https://www.chollometro.com/rss/nuevos",
   "https://www.chollometro.com/rss/comercios/amazon-es", "https://www.chollometro.com/rss/grupos/amazon",
   "https://www.chollometro.com/rss/grupos/errores-de-precio", "https://www.chollometro.com/rss/destacados"];
@@ -61,8 +61,13 @@ items = items.map((x) => (x.fecha ? x : { ...x, fecha: new Date(ahora).toISOStri
 // Quitar las que han caducado, son antiguas o no tienen foto
 const vivos = [], sinFoto = [];
 let revisadasFoto = 0;
+// Las que salen por antiguas no vuelven a entrar en 7 días (evita que la misma oferta se quede "para siempre")
+const RECIENTES = ".github/caducadas.json";
+let caducadas = {}; try { caducadas = JSON.parse(readFileSync(RECIENTES, "utf8")); } catch {}
+for (const [a, t] of Object.entries(caducadas)) if (Date.parse(t) < ahora - 7 * 864e5) delete caducadas[a];
+const asinDeItem = (x) => (x.enlace.match(/\/dp\/([A-Z0-9]{10})/) || (x.imagen || "").match(/\/P\/([A-Z0-9]{10})/) || [])[1];
 for (const x of items) {
-  if (Date.parse(x.fecha) < limite) continue;
+  if (Date.parse(x.fecha) < limite) { const a = asinDeItem(x); if (a) caducadas[a] = new Date(ahora).toISOString(); console.log("Más de 1 día, quitada:", x.titulo); continue; }
   if (x.auto) { try { const d = await datosOferta(x.fuente, x.auto); if (d && (d.expirada || (d.dto && d.dto < MIN_DTO && !x.error))) { console.log("Terminada, quitada:", x.titulo); continue; } } catch {} }
   if (x.imagen && !/m\.media-amazon\.com/.test(x.imagen)) {
     revisadasFoto++;
@@ -82,7 +87,7 @@ items = vivos;
 // Productos que JAVI ha pedido quitar: no vuelven a entrar
 let bloqueados = []; try { bloqueados = readFileSync(".github/bloqueados.txt", "utf8").match(/[A-Z0-9]{10}/g) || []; } catch {}
 items = items.filter((x) => !bloqueados.some((a) => x.enlace.includes(a)));
-const vistos = new Set([...bloqueados, ...items.map((x) => (x.enlace.match(/[A-Z0-9]{10}/) || [])[0]).filter(Boolean)]);
+const vistos = new Set([...bloqueados, ...Object.keys(caducadas), ...items.map((x) => (x.enlace.match(/[A-Z0-9]{10}/) || [])[0]).filter(Boolean)]);
 let nuevos = 0, revisadas = 0;
 for (const feed of FEEDS) {
   let xml; try { xml = await get(feed); } catch (e) { console.log("Feed falló:", e.message); continue; }
@@ -116,5 +121,6 @@ for (const feed of FEEDS) {
 }
 items.sort((a, b) => Date.parse(b.fecha) - Date.parse(a.fecha));
 items = items.slice(0, MAX);
+writeFileSync(RECIENTES, JSON.stringify(caducadas, null, 1) + "\n");
 writeFileSync("productos.json", JSON.stringify(items, null, 1) + "\n");
 console.log(`Revisadas ${revisadas}, nuevas ${nuevos}, total en la web ${items.length}`);
