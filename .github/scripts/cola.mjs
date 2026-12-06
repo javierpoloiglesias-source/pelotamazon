@@ -56,7 +56,7 @@ for (const linea of lineas) {
   const enlace = /^https:\/\/link\.amazon\//.test(enlace0) ? enlace0 : `https://www.amazon.es/dp/${asin}?tag=${TAG}`; // JAVI prefiere su enlace link.amazon
   if (items.some((x) => (x.enlace || "").includes(asin))) { console.log("Ya estaba:", asin); appendFileSync(".github/cola-hecho.txt", `${enlace0} → ${asin} (ya estaba)\n`); continue; }
   let titulo = tit0 || decode((html.match(/id="productTitle"[^>]*>([\s\S]*?)</) || [])[1] || "") || decode((html.match(/<title>([^<]*)/) || [])[1] || "").replace(/^Amazon\.es\s*:\s*/i, "");
-  if (!titulo || /robot|captcha|^amazon\.es$/i.test(titulo)) { const p = new URL(final).pathname.split("/").filter(Boolean), i = p.indexOf("dp"); titulo = i > 0 ? decodeURIComponent(p[i - 1]).replace(/-/g, " ") : ""; }
+  if (!tit0 && (!titulo || /robot|captcha|^amazon\.es$/i.test(titulo))) { const p = new URL(final).pathname.split("/").filter(Boolean), i = p.indexOf("dp"); titulo = i > 0 ? decodeURIComponent(p[i - 1]).replace(/-/g, " ") : ""; }
   titulo = (titulo.split(/\s*[|(]\s*|,\s+|\s+-\s+/)[0] || "").slice(0, 110);
   if (!titulo) { console.log("Sin nombre, no lo añado:", enlace0, asin); appendFileSync(".github/cola-hecho.txt", `${enlace0} → ${asin} · SIN NOMBRE (no añadido)\n`); continue; }
   const categoria = Object.keys(CATS).find((c) => CATS[c].test(titulo)) || "Hogar";
