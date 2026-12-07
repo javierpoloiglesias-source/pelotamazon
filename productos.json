@@ -1,5 +1,15 @@
 [
  {
+  "titulo": "adidas Women's Camiseta de Entrenamiento de Maternidad",
+  "categoria": "Deporte",
+  "enlace": "https://www.amazon.es/dp/B0F37WPTZN?tag=pelotaofertas-21",
+  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0F37WPTZN.01._SCLZZZZZZZ_SX500_.jpg",
+  "emoji": "🏃",
+  "fecha": "2026-12-07T01:14:38.363Z",
+  "auto": "2105683",
+  "fuente": "https://www.chollometro.com/ofertas/camiseta-chica-2105683"
+ },
+ {
   "titulo": "Baseus MC1 Blanc: auriculares abiertos con clip Bluetooth",
   "categoria": "Tecnología",
   "enlace": "https://link.amazon/B0b06c4Sn",
@@ -288,34 +298,5 @@
   "fecha": "2026-12-06T01:46:00.888Z",
   "auto": "2104773",
   "fuente": "https://www.chollometro.com/ofertas/funko-bitty-pop-disney-the-nightmare-before-christmas-jack-sally-zero-2104773"
- },
- {
-  "titulo": "Funko Bitty Pop! Disney – Casa de Lilo + Lilo con Scrump y Stitch Superhéroe",
-  "categoria": "Juguetes",
-  "enlace": "https://www.amazon.es/dp/B0DKTVCC8G?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0DKTVCC8G.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "🧸",
-  "fecha": "2026-12-05T22:09:50.057Z",
-  "auto": "2104716",
-  "fuente": "https://www.chollometro.com/ofertas/funko-bitty-pop-disney-casa-de-lilo-lilo-con-scrump-y-stitch-superheroe-2104716"
- },
- {
-  "titulo": "Speed Racer (4K UHD + BD) [Blu-ray]",
-  "categoria": "Hogar",
-  "enlace": "https://www.amazon.es/dp/B0H34P1ZPL?tag=pelotaofertas-21",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0H34P1ZPL.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "🏠",
-  "fecha": "2026-12-05T22:09:50.057Z",
-  "auto": "2104626",
-  "fuente": "https://www.chollometro.com/ofertas/speed-racer-4k-uhd-bd-blu-ray-2104626"
- },
- {
-  "titulo": "Sulion CRATO: ventilador de techo con luz LED",
-  "categoria": "Hogar",
-  "enlace": "https://link.amazon/B0ci9MghC",
-  "imagen": "https://images-na.ssl-images-amazon.com/images/P/B0FGJYN5WC.01._SCLZZZZZZZ_SX500_.jpg",
-  "emoji": "🏠",
-  "fecha": "2026-12-05T21:56:51.842060Z",
-  "manual": true
  }
 ]
