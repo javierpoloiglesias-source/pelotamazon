@@ -37,7 +37,7 @@ if (nuevos.length > 5) { console.log(`${nuevos.length} nuevos: publico solo los 
 
 // 3) Publicar (sin fotos propias de Amazon: Telegram muestra la vista previa del enlace).
 for (const p of nuevos) {
-  const texto = `${p.emoji || "🔥"} ${p.titulo}\n💶 Mira el precio de hoy 👉 ${p.enlace}\n\n🌐 Más chollos: https://pelotaofertas.netlify.app\n#publi #chollo`;
+  const texto = `${p.emoji || "🔥"} ${p.titulo}\n💶 Mira el precio de hoy 👉 ${p.enlace}\n\n🌐 Más chollos: https://pelotaofertas.netlify.app\nEn calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.\n#publi #chollo`;
   const r = await api("sendMessage", { chat_id: chat, text: texto });
   console.log(r.ok ? `Publicado: ${p.titulo}` : `Error: ${JSON.stringify(r)}`);
 }
